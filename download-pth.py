@@ -40,7 +40,7 @@ for file in files:
         continue
 
     url = f"https://agi.gpt4.org/llama/LLaMA/{model}/{file}"
-    response = requests.get(url, stream=True)
+    response = requests.get(url, stream=True, timeout=60)
     with open(dest_path, 'wb') as f:
         with tqdm(unit='B', unit_scale=True, miniters=1, desc=file) as t:
             for chunk in response.iter_content(chunk_size=1024):
@@ -57,7 +57,7 @@ for file in files2:
         continue
     
     url = f"https://agi.gpt4.org/llama/LLaMA/{file}"
-    response = requests.get(url, stream=True)
+    response = requests.get(url, stream=True, timeout=60)
     with open(dest_path, 'wb') as f:
         with tqdm(unit='B', unit_scale=True, miniters=1, desc=file) as t:
             for chunk in response.iter_content(chunk_size=1024):
