@@ -7,6 +7,7 @@ import argparse
 import glob
 import sys
 import os
+from security import safe_command
 
 
 def main():
@@ -105,8 +106,7 @@ def __run_quantize_script(script_path, f16_model_part_path):
     """
 
     new_quantized_model_path = f16_model_part_path.replace("f16", "q4_0")
-    subprocess.run(
-        [script_path, f16_model_part_path, new_quantized_model_path, "2"],
+    safe_command.run(subprocess.run, [script_path, f16_model_part_path, new_quantized_model_path, "2"],
         check=True
     )
 
